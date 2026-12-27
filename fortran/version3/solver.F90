@@ -396,6 +396,16 @@ contains
             call MatMumpsSetCntl(factorMat_adjoint,mumps_which_cntl,mumps_value,ierr)
           end if
 
+#ifndef PETSC_HAVE_METIS
+          ! Without METIS, mumps falls back to its PORD ordering, which can loop for hours on these matrices
+          ! before the factorization starts. QAMD (6) is part of every mumps build and tolerates dense rows.
+          mumps_which_cntl = 7
+          call MatMumpsSetIcntl(factorMat,mumps_which_cntl,6,ierr)
+          if (discreteAdjointOption .eqv. .false.) then
+            call MatMumpsSetIcntl(factorMat_adjoint,mumps_which_cntl,6,ierr)
+          end if
+#endif
+
           ! Turn on mumps diagnostic output:
           mumps_which_cntl = 4
           call MatMumpsSetIcntl(factorMat,mumps_which_cntl,2,ierr)
