@@ -399,12 +399,12 @@ contains
           end if
 
 #ifndef PETSC_HAVE_METIS
-          ! Without METIS, mumps falls back to its PORD ordering, which can loop for hours on these matrices
-          ! before the factorization starts. QAMD (6) is part of every mumps build and tolerates dense rows.
+          ! Without METIS, mumps orders the matrix with PORD, which crashes or takes hours in some stellarator cases.
+          ! AMF (2) is part of every mumps build.
           mumps_which_cntl = 7
-          call MatMumpsSetIcntl(factorMat,mumps_which_cntl,6,ierr)
+          call MatMumpsSetIcntl(factorMat,mumps_which_cntl,2,ierr)
           if (discreteAdjointOption .eqv. .false.) then
-            call MatMumpsSetIcntl(factorMat_adjoint,mumps_which_cntl,6,ierr)
+            call MatMumpsSetIcntl(factorMat_adjoint,mumps_which_cntl,2,ierr)
           end if
 #endif
 
