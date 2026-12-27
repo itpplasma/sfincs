@@ -3172,6 +3172,8 @@
     if (masterProc) then
        print *,"# of nonzeros in ",trim(whichMatrixName)," matrix:",NNZ, ", allocated:",NNZAllocated, &
             ", mallocs:",NMallocs," (should be 0)"
+       ! The factorization follows. Without this, a redirected log stops far before it.
+       flush(6)
     end if
 
     if (saveMatlabOutput) then
